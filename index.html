@@ -1,0 +1,197 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ごまどうふのホームページ RTA</title>
+<link rel="preload" as="image" href="goma.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252936;font:15px/1.6 system-ui,sans-serif}button,input,a{font:inherit;touch-action:manipulation}button,a{cursor:pointer;color:#2855ac;background:none;border:0;padding:9px;text-decoration:none}button:hover,a:hover{text-decoration:underline}header,footer,.row,form{display:flex;align-items:center;justify-content:space-between;gap:8px}header,footer{padding:14px 5%;font-size:13px;color:#596378}header{position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid #eee}footer{background:#f6f7fa;margin-top:auto}main{min-height:100svh;display:flex;flex-direction:column}section{width:min(92%,640px);margin:20px auto}.intro{text-align:center;margin:auto;padding:8vh 0}h1{margin:0;color:#3667dc;font:bold 72px/1.3 Arial;letter-spacing:-5px}h1 span{color:#05a38a}form{margin:20px 0;border:1px solid #d5d9e2;border-radius:30px;box-shadow:0 2px 7px #132d5914;padding:2px 9px 2px 19px}form:focus-within{border-color:#8baefa}input{flex:1;min-width:0;border:0;outline:none;font-size:18px;padding:9px 0}svg{display:block;width:23px}#begin,.action{background:#295cca;color:white;padding:11px 25px;border-radius:7px;font-weight:bold}#begin{width:100%;border-radius:30px;margin:20px 0}p{margin:8px 0}small,#best{color:#646e7e}#bar{border-bottom:1px solid #ddd;color:#596378;word-spacing:16px;font-size:14px;padding-bottom:10px}#bar b{color:#2456b8;border-bottom:3px solid;padding:9px 4px}#msg{color:#ae3828;font-size:14px}#links button{display:block;text-align:left;width:100%;padding:17px 0;border-bottom:1px solid #eee;color:#505765;font-size:14px}#links strong{display:block;color:#163da6;font-weight:400;font-size:20px;margin:5px 0}#links span{display:block;color:#272d38;font-size:13px}i{display:inline-grid;place-items:center;color:white;width:26px;height:26px;border-radius:50%;margin-right:9px;font-style:normal}#links button:hover{text-decoration:none}#links button:hover strong{text-decoration:underline}#links button.visited strong{color:#863f84}#clock{font-variant-numeric:tabular-nums}#finish{font-family:serif;text-align:center;width:min(95%,720px);color:#242123}h2{font-size:clamp(20px,5vw,31px);margin:12px 0 20px;letter-spacing:.04em}.site{display:grid;grid-template-columns:44% 1fr;text-align:left;gap:5%;padding:17px 3%;border-block:3px double #918b82;background:#fffdf4}img{display:block;width:100%;height:auto}.site h3{font-size:16px;color:#773325;margin:0;border-bottom:1px solid #c6b998}.site p{font-size:14px;margin:10px 0 18px}#score{font:bold 26px system-ui}aside{margin:20px auto;font:14px system-ui}aside .row{justify-content:center;flex-wrap:wrap;margin:12px 0}textarea{width:100%;height:90px;font-size:16px}[hidden]{display:none!important}.running h1{font-size:32px;letter-spacing:-2px;text-align:center}.running form{margin:10px 0 16px}.running{margin:10px auto}body:has(.running) header{padding-block:5px}
+#best,#clock{white-space:nowrap}#trip{margin:0 auto 26px;width:min(100%,650px)}.nav{position:sticky;top:32px;background:white;border-bottom:1px solid #ddd;padding:5px 10px;display:flex;align-items:center;gap:10px;z-index:1}.nav span{font-size:12px;color:#556170;border-radius:18px;background:#f1f4f9;padding:5px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.nav button{flex:none}
+#paper{margin:14px;padding:clamp(15px,5vw,32px);background:#fffbf2;color:#543820;border-top:5px solid var(--ink);border-radius:4px;line-height:1.85}#paper h2{line-height:1.4;font-size:clamp(21px,5vw,28px)}#paper h3{color:var(--ink)}#paper button{border:1px solid currentColor;border-radius:10px;margin:4px;padding:8px 12px;background:white}#paper .on{background:#423679;color:white}#paper.kuu{background:repeating-linear-gradient(90deg,#fffaff 0 14px,#f7f0ff 14px 28px);text-align:center;color:#754989;border:3px double #b196d0;font-family:serif}.kuu img{width:min(75%,255px);margin:auto;border:7px solid white;box-shadow:0 3px 12px #56386a33;transform:rotate(-2deg)}.counter{background:#251737;color:#c3ff94;font:bold 15px monospace;padding:4px;letter-spacing:3px}.kuu p{margin:18px auto}
+#paper.board,#paper.arcade{background:#f5f4ff;color:#302752;text-align:center}.record{display:grid;grid-template-columns:32px 1fr auto;align-items:center;text-align:left;background:white;margin:7px 0;padding:12px 8px;font-size:14px;border-radius:10px;gap:4px}.record b{color:#7665bc}.record strong{font-variant-numeric:tabular-nums}.record:first-child b{color:#bd7800}.record small{display:block}
+#field{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:15px auto;max-width:350px}#field button{position:relative;overflow:hidden;aspect-ratio:1;padding:0;margin:0;border:0;background:#ddd8f7}#field img{position:absolute;inset:0;height:100%;object-fit:cover}#field button:empty:before{content:'・';color:#9788cf;font-size:30px}
+#paper.load{text-align:center;padding:65px 20px}progress{accent-color:var(--ink);max-width:100%}#paper.journal{background:#f2f9fc;color:#274659}#paper.journal img{max-height:335px;object-fit:cover;object-position:50% 35%}#paper summary{cursor:pointer;color:#254999}#paper details{border-top:1px solid #0002;margin-top:24px;padding:12px 0}#trail{font-size:13px;color:#656075}#publish{margin:10px auto}#welcome button+button{margin:0}
+</style>
+<main><header><span id="brand">ごまどうふのホームページ RTA</span><span id="best"></span><output hidden id="clock"></output></header>
+<section id="page" class="intro"><h1>Po<span>ch</span>i</h1>
+<div id="welcome"><button id="begin">計測スタート</button><p><b>ごまどうふのホームページ</b>を探そう。<br>短いキーワードでも検索できます。</p><small>入力が短いほど下位に表示。<br>寄り道中も時計は進みます。</small><br><button id="ranking">最速・極遅ランキング</button></div>
+<div hidden id="play"><form id="search"><input type="search" aria-label="検索ワード" placeholder="ごまどうふ" autocomplete="off" enterkeyhint="search" id="q"><button aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button></form>
+<div id="bar" hidden><b>すべて</b> ウェブ検索結果</div><p id="msg" role="status"></p><div id="links"></div><button id="reset">計測をやめる</button></div></section>
+<section hidden id="finish"><h2>ごまどうふのホームページ</h2><div class="site"><div><img src="goma.jpg" width="720" height="960" alt="ごまどうふの公式プロフィール写真"><center>ごまどうふ（♂）</center></div><div><h3>★ 最新情報 ★</h3><p>本日も通常通り、<br>自宅に出演中です。</p><h3>プロフィール</h3><p>愛称　ごまちゃん<br>職業　猫</p><h3>出演のお問い合わせ</h3><p>本人の気分次第です。</p></div></div>
+<aside><output id="score"></output><p id="split"></p><p id="trail"></p><div hidden id="publish"><small>タイムと寄り道回数が公開されます</small><br><button id="send"></button></div><button id="resultRank">最速・極遅ランキング</button><div class="row"><button class="action" id="again">再挑戦</button><button id="share">シェア</button><a id="tweet" target="_blank" rel="noopener">𝕏 投稿</a><button id="copy">コピー</button></div><textarea hidden readonly id="fallback"></textarea><button id="back">検索トップへ</button></aside></section>
+<section hidden id="trip"><div class="nav"><button id="return">‹ 戻る</button><span id="domain"></span></div><article id="paper"></article></section><footer>仮想検索エンジン Pochi <small>検索内容は送信されません</small></footer></main>
+<script src="config.js"></script><script>
+const $=id=>document.getElementById(id),q=$('q'),links=$('links'),msg=$('msg'),fmt=n=>(n/1000).toFixed(3)
+let t,active=false,frame,best=0,shareText
+try{best=Number(localStorage.gomaV3)||0}catch{}
+function display(){ $('best').textContent=best?'ベスト '+fmt(best)+'秒':'' }
+display()
+function view(run,done=false){
+active=run;$('page').hidden=done;$('finish').hidden=!done;$('welcome').hidden=run;$('play').hidden=!run;$('page').className=run?'running':'intro';$('clock').hidden=!run;$('best').hidden=run;$('brand').textContent=run?'ごまどうふのホームページ':'ごまどうふのホームページ RTA';window.scrollTo(0,0)
+}
+function tick(){if(active){$('clock').textContent=fmt(performance.now()-t)+'秒';frame=requestAnimationFrame(tick)}}
+function clearResults(){links.replaceChildren();msg.textContent='';$('bar').hidden=true}
+$('reset').onclick=$('back').onclick=()=>{cancelAnimationFrame(frame);view(false)}
+$('begin').onclick=$('again').onclick=()=>{t=performance.now();route=[];clearResults();q.value='';view(true);q.focus();tick()}
+q.oninput=clearResults;q.onfocus=()=>{if(q.value)q.select()}
+const data=[
+['ごまどうふ公式サイト','gomadofu.example','ごまどうふのホームページ','ごまどうふ（通称ごまちゃん）の公式ホームページ。プロフィール、最新の出演情報など。','#597359'],
+['台所ノート','daidokoro.example › レシピ','なめらかごまどうふの作り方','練りごまとくず粉で作る、風味豊かな一品。材料と作り方を写真付きで紹介します。','#d97432'],
+['御胡麻堂','goma-do.example › お取り寄せ','胡麻豆腐の専門店｜御胡麻堂','白ごま、黒ごま、金ごまの三種を詰め合わせた季節の贈り物。','#846044'],
+['猫の手帖','neko.example › 日記','ごまどうふのいる暮らし','長毛猫との日々をつづる写真日記。今日も窓辺でお昼寝中。','#5f79b2']]
+data.push(
+['お米の時間','okome.example','ごはんの炊き方と保存のコツ','ふっくら炊ける水加減と、おいしさを保つ冷凍方法。','#aa6b38'],
+['まちの分別ガイド','gomi.example','ごみ収集カレンダー','ごみの種類から収集日と分別方法を調べられます。','#357969'],
+['囲碁ひろば','igo.example','はじめての囲碁（いご）','九路盤で学ぶ、石の置き方と対局のルール。','#52555e'],
+['ごま図鑑','sesame.example','ごまの種類と特徴｜白ごま・黒ごま・金ごま','いりごま、すりごま、練りごまの使い分けを解説。','#96662b'],
+['海辺の水族館','umi.example','ゴマフアザラシの赤ちゃんが誕生しました','愛称は「ごまちゃん」に決定！ 公開時間のお知らせ。','#3685be'],
+['ひとさじ食堂','spoon.example','ごまドレッシングの基本レシピ','すりごまとマヨネーズで作る、野菜によく合うドレッシング。','#b25a44'],
+['おやつ散歩','oyatsu.example','ごま団子のおいしい店を巡る','香ばしいごまの衣と、とろける黒ごまあん。','#be6879'],
+['和菓子処 五彩堂','gosai.example','ごまどうふプリン｜季節の甘味','黒蜜をかけて楽しむ、なめらかな和風プリンです。','#78549a'])
+data.push(
+['くーちゃんのお部屋','kuu.example','くーちゃんのホームページ','ごまちゃんをお探しですか？ まあまあ、ゆっくりしていってください。','#9664b9'],
+['ごまどうふ記録室','rta.example','ごまどうふRTA｜最速・極遅ランキング','歴代の記録を公開中。計測中の方もどうぞ。','#5644a9'],
+['ねこゲー横丁','play.example','ごまちゃんを探せ！｜無料ミニゲーム','くーちゃんにまぎれたごまちゃんを5回見つけよう。','#008e93'])
+let route=[],away=false,scrollPos=0,loading,round=0,scoreNow
+const trip=$('trip'),paper=$('paper')
+function leave(){
+ clearTimeout(loading);round++;away=false;trip.hidden=true;paper.replaceChildren()
+ $('page').hidden=false;$('brand').textContent=active?'ごまどうふのホームページ':'ごまどうふのホームページ RTA'
+ window.scrollTo(0,scrollPos)
+}
+function go(n){
+ scrollPos=window.scrollY;away=true;round++;const turn=round
+ if(active)route.push(data[n][0])
+ $('page').hidden=true;trip.hidden=false;$('domain').textContent=data[n][1];$('brand').textContent=active?'計測中 • 寄り道 '+route.length+'回':'Pochi'
+ window.scrollTo(0,0);paper.style.setProperty('--ink',data[n][4])
+ try{history.pushState({trip:true},'','#visit')}catch{}
+ const delay={2:[950,'包装紙を選んでいます'],8:[1350,'アザラシが浮上するまでお待ちください'],12:[1750,'くーちゃんの許可を待っています'],14:[850,'猫を並べています']}[n]
+ if(!delay)return render(n)
+ paper.className='load';paper.innerHTML='<b>'+delay[1]+'…</b><p><progress max="100" value="0"></progress></p>'
+ const start=performance.now()
+ function step(){if(turn!==round)return
+ let f=(performance.now()-start)/delay[0]
+ if(f>=1)return render(n)
+ paper.querySelector('progress').value=Math.min(99,Math.round(f*160));loading=setTimeout(step,40)}
+ step()
+}
+window.addEventListener('popstate',()=>{if(away)leave()})
+$('return').onclick=()=>{if(history.state?.trip)history.back();else leave()}
+$('ranking').onclick=$('resultRank').onclick=()=>go(13)
+const posts=[
+ null,
+ ['材料（2人分）','練りごま 大さじ2、くず粉 25g、水 200ml、塩 少々。','小鍋でよく溶き、弱火で底から練る。つやが出たら水でぬらした型に移して冷やす。','調理中もタイマーは止まりません。'],
+ ['三色ごまどうふ詰め合わせ','白はまろやかに、黒は香ばしく。金はちょっと自慢したい日に。','6個入り　2,160円（税込）','完売しました。最後の一箱は猫が箱だけ持っていきました。'],
+ ['窓辺の先客','<img src="goma.jpg" alt="窓辺のごまちゃん">','カメラを向けたらこの顔。本人の写真まで出てるのに、ここは公式じゃないんだよなあ。','カテゴリー　猫のいる暮らし'],
+ ['おいしく炊くコツ','研いだお米に水を注ぎ、30分ほど吸水させます。','炊けたらしゃもじで切るようにほぐし、小分けにして冷凍。','30分待った方は極遅ランキングへ。'],
+ ['今週のごみ出し','月・木　燃えるごみ<br>水　びん・缶<br>金　段ボール','猫が入っている段ボールは収集できません。','架空のまち・ごま市 清掃課'],
+ ['黒が先手です','石は線の交点に置きます。相手の石を上下左右から囲んで逃げ道をなくすと、取ることができます。','斜めは逃げ道に含みません。','盤上に猫が乗った場合は、最初からやり直しです。'],
+ ['見た目で選ぶ？ 香りで選ぶ？','白ごま　まろやかで和え物に。<br>黒ごま　香ばしく、お菓子にも。<br>金ごま　香りが強く、仕上げ向き。','長毛のごま　ブラッシングが必要。','最後の一種は食べられません。'],
+ ['愛称は「ごまちゃん」！','本館2階の海獣プールで、ゴマフアザラシの赤ちゃんを公開中。','ごまちゃんの見分け方は、耳がとがっていないことです。','飼育員より　猫のお問い合わせが急増しています。'],
+ ['混ぜるだけ、約1分','すりごま 大さじ2、マヨネーズ 大さじ2、しょうゆと酢 各小さじ1。','小さな器で混ぜ、お好みで水を少しずつ加えてのばします。','よく合う食材　豆腐、蒸し鶏、きゅうり'],
+ ['駅前から歩いて3分','一軒目は黒ごまあん。揚げたての衣がサクサクで、次のお店に向かう前にもう一個。','二軒目に着いた頃には売り切れ。','本日の記録　2個、徒歩8分、寄り道1時間。'],
+ ['黒蜜は別添えです','なめらかな白ごまプリンに、沖縄産の黒糖を使った蜜をとろり。','一日限定20個　各380円','おしらせ　当店の看板猫は本日も欠勤です。']]
+function render(n){
+ paper.className=''
+ if(n===13)return board()
+ if(n===14)return game()
+ if(n===12){
+ let count=1;try{count=Number(localStorage.kuuVisits||0)+1;localStorage.kuuVisits=count}catch{}
+ paper.className='kuu';paper.innerHTML='<small>☆彡　Welcome to my room　☆彡</small><h2>くーちゃんのホームページ</h2>あなたは <span class="counter">'+String(count).padStart(6,'0')+'</span> 人目のお客さま<br><small>（この端末での訪問数）</small><p><img src="kuu.jpg" alt="くーちゃん"></p><b>くーちゃん（♀）</b><br>「……ごまに何か用？」<p><button id="pet">なでる</button></p><div id="reply" role="status">キリ番は自己申告でお願いします。</div>'
+ let k=0;$('pet').onclick=()=>{$('reply').textContent=['……。','そこ、もうちょい右。','手、止まってるけど？','ところで時間、平気？','もう一回。'][k++%5]};return}
+ const [title,a,b,c]=posts[n];if([3,5,8].includes(n))paper.className='journal'
+ paper.innerHTML='<b>'+data[n][0]+'</b><h2>'+data[n][2]+'</h2><h3>'+title+'</h3><p>'+a+'</p><p>'+b+'</p><details><summary>もっと読む</summary>'+c+'</details>'
+}
+function game(){
+ paper.className='arcade';paper.innerHTML='<b>ねこゲー横丁　/　反射神経</b><h2>ごまちゃんを探せ！</h2><p id="hint">ごまちゃんを5回タップ。くーちゃんを押すと最初から！</p><div id="field"></div><button id="startMini">あそぶ</button>'
+ $('startMini').onclick=()=>{
+ let points=0,last=-1,start=performance.now()
+ $('startMini').hidden=true
+ function deal(msg=''){
+ let target=(last+1+Math.floor(Math.random()*(last<0?9:8)))%9;last=target
+ $('hint').textContent=msg+'　'+points+' / 5'
+ $('field').replaceChildren()
+ for(let i=0;i<9;i++){
+ let b=document.createElement('button');b.innerHTML=i===target?'<img src="goma.jpg" alt="ごまちゃん">':'<img src="kuu.jpg" alt="くーちゃん">'
+ b.onclick=()=>{if(i!==target){points=0;return deal('それ私。')}if(++points<5)return deal('正解！')
+ $('field').replaceChildren();$('hint').textContent='5 / 5　クリア！ '+fmt(performance.now()-start)+'秒。まだ本番の時計は動いてます。';$('startMini').hidden=false;$('startMini').textContent='もう一度'}
+ $('field').append(b)}
+ }deal('ごまちゃんはどこ？')
+ }
+}
+const db=window.GOMA_DB,online=db?.url?.startsWith('https://')&&db.key?.startsWith('sb_publishable_')
+let records=[],request=0
+try{records=JSON.parse(localStorage.gomaRuns||'[]')}catch{}
+async function api(path,body){
+ const res=await fetch(db.url.replace(/\/$/,'')+'/rest/v1/'+path,{method:body?'POST':'GET',headers:{apikey:db.key,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)})
+ if(!res.ok)throw Error()
+ return body?null:res.json()
+}
+function saveRun(ms){
+ scoreNow={ms,trips:route.length};records=[scoreNow,...records].slice(0,100)
+ try{localStorage.gomaRuns=JSON.stringify(records)}catch{}
+ $('trail').textContent=route.length?route.slice(0,8).join(' → ')+(route.length>8?' ほか':'')+' → ごまどうふ公式':'寄り道なしで到着！'
+ $('publish').hidden=!online;$('send').disabled=false;$('send').textContent='匿名で記録を公開'
+}
+$('send').onclick=async()=>{
+ const run=scoreNow;$('send').disabled=true;$('send').textContent='送信中…'
+ try{await api('goma_runs',run);if(run===scoreNow)$('send').textContent='公開しました'}
+ catch{if(run===scoreNow){$('send').textContent='送信を確認できません。再試行';$('send').disabled=false}}
+}
+function board(){
+ paper.className='board'
+ paper.innerHTML='<b>GOMA　/　RTA</b><h2>ごまどうふ記録室</h2><div id="sources"><button>ネタ</button><button>この端末</button>'+(online?'<button>みんな</button>':'')+'</div><div id="sort"><button>⚡ 最速</button><button>🐢 極遅</button></div><p id="note"></p><div id="rows"></div>'
+ let source=0,slow=0
+ const fake=[[['ごま本人','0.001秒','ブックマーク疑惑'],['変換の鬼','0.512秒','辞書に「ご」を登録'],['肉球タップ','1.222秒','たまたま踏んだ']],[['まだ読み込み中','12年','回線を引くところから'],['猫に席を譲った人','3日と8時間','まだ膝から降りない'],['くーちゃん推し','6時間','なでるボタンを発見']]]
+ async function draw(){
+ const id=++request
+ for(const group of ['sources','sort'])Array.from($(group).children).forEach((btn,i)=>{btn.className=i===(group==='sort'?slow:source)?'on':'';btn.onclick=()=>{if(group==='sort')slow=i;else source=i;draw()}})
+ $('rows').replaceChildren();$('note').textContent=['架空の記録です','最近の100走から上位10件','記録を読み込み中…'][source]
+ let rows=fake[slow]
+ if(source){
+ let list=records.slice().sort((a,b)=>(slow?-1:1)*(a.ms-b.ms)).slice(0,10)
+ if(source===2)try{list=await api('goma_runs?select=id,ms,trips&order=ms.'+(slow?'desc':'asc')+',id.asc&limit=10');if(id!==request||!$('rows'))return;$('note').textContent='匿名投稿・自己申告制'}catch{if(id===request&&$('note'))$('note').textContent='記録を取得できませんでした。';return}
+ rows=list.map(r=>[source===2?'走者 #'+Number(r.id):'自分',fmt(r.ms)+'秒','寄り道 '+Number(r.trips)+'回'])}
+ $('rows').innerHTML=rows.map(([who,time,info],i)=>'<div class="record"><b>'+(i+1)+'</b><span>'+who+'<small>'+info+'</small></span><strong>'+time+'</strong></div>').join('')||'まだ記録がありません。'
+ }draw()
+}
+
+const order=[12,13,14,4,5,6,7,8,9,10,1,2,11,3,0]
+function normalizeWord(value){
+return value.normalize('NFKC').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/胡麻/g,'ごま').replace(/豆腐/g,'どうふ').replace(/^gomadou?[fh]u/,'ごまどうふ').replace(/^ごまどーふ/,'ごまどうふ')
+}
+function results(value){
+const word=normalizeWord(value)
+if(!word)return []
+if(word==='ご')return order
+if(word==='ごま')return [7,12,13,14,1,2,0,11,3,8,9,10]
+if(word==='ごまど')return [12,1,2,0,13,14,11,3]
+if(word==='ごまどう')return [1,0,12,13,14,2,11,3]
+if(/^ごまどうふ(の?(ほーむぺーじ|公式(さいと)?|hp|さいと|ぷろふぃーる|猫|ねこ)|のほーむぺーじ公式)?$/.test(word)||'ごまどうふのほーむぺーじ'.startsWith(word)&&word.startsWith('ごまどうふ'))return [0,12,13,14,1,2,11,3]
+if(['くー','くう','くーちゃん','くうちゃん'].includes(word))return [12,14]
+const matches=order.filter(n=>n!==0&&normalizeWord(data[n].join(' ')).includes(word))
+if(matches.length)return matches
+return word.startsWith('ごま')?[7,1,2]:[]
+}
+$('search').onsubmit=e=>{
+e.preventDefault();if(!active)return
+clearResults()
+const ids=results(q.value)
+q.blur();$('bar').hidden=false
+if(!ids.length)msg.textContent='一致するページが見つかりません。別のキーワードで検索してください。'
+ids.forEach(n=>{
+const [site,url,title,desc,color]=data[n]
+let b=document.createElement('button')
+b.innerHTML='<span><i style="background:'+color+'">'+site[0]+'</i>'+site+'　'+url+'</span><strong>'+title+'</strong>'+desc
+b.onclick=()=>{if(!active)return;if(!n)return end();b.className='visited';go(n)}
+links.append(b)})
+window.scrollTo(0,0)}
+function end(){
+const raw=Math.round(performance.now()-t),ms=raw
+cancelAnimationFrame(frame);view(false,true)
+if(!best||ms<best){best=ms;try{localStorage.gomaV3=best}catch{}display()}
+$('score').textContent=fmt(ms)+'秒'
+$('split').textContent='寄り道 '+route.length+'回（実測タイム）'
+saveRun(ms)
+shareText='ごまどうふのホームページを開くまで '+fmt(ms)+'秒（寄り道 '+route.length+'回）🐾\n#ごまどうふのホームページRTA'+(/^https?:$/.test(location.protocol)?'\n'+location.href.split(/[?#]/)[0]:'')
+$('tweet').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText);$('copy').textContent='コピー';$('fallback').hidden=true
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText);$('copy').textContent='完了！'}catch{let f=$('fallback');f.hidden=false;f.value=shareText;f.select()}}
+$('share').onclick=async()=>{try{await navigator.share({text:shareText})}catch(e){if(e.name!=='AbortError')$('copy').click()}}
+</script></html>
